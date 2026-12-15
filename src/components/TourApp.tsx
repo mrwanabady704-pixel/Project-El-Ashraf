@@ -3,7 +3,7 @@ import { LocationItem, Language } from '../types';
 import { audioManager } from '../utils/audio';
 import { 
   MapPin, Volume2, VolumeX, Music, Play, Pause, ChevronLeft, ChevronRight, 
-  HelpCircle, CheckCircle, XCircle, RotateCcw, Award, Sparkles, User, Settings, ShieldAlert
+  HelpCircle, CheckCircle, XCircle, RotateCcw, Award, Sparkles, User, Settings, ShieldAlert, Compass
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -90,23 +90,30 @@ export const TourApp: React.FC<TourAppProps> = ({
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-emerald-950/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
 
       {/* Top Header / Status Bar */}
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-slate-900/60 border-b border-white/10 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 p-0.5 shadow-lg shadow-emerald-900/40 flex items-center justify-center">
-            <img 
-              src="/public/assets/aistudio/8_sin_t_tulo_20260818074431_fc01e848.png" 
-              alt="Marwan" 
-              className="w-full h-full object-cover rounded-[14px]"
-              onError={(e)=>{(e.target as HTMLImageElement).src='/public/assets/aistudio/IMG-20261101-WA0019_b9ea31c7.jpg'}}
-            />
-          </div>
-          <div>
-            <h1 className="text-xs font-bold text-white tracking-wide">
-              {lang === 'ar' ? 'مروان المقنع - مرشد شارع الأشراف' : 'Marwan the Masked - Ashraf St.'}
-            </h1>
-            <p className="text-[10px] text-emerald-400 font-medium">
-              {lang === 'ar' ? `المحطة ${currentIndex + 1} من ${locations.length}` : `Stop ${currentIndex + 1} of ${locations.length}`}
-            </p>
+      <header className="sticky top-0 z-40 backdrop-blur-xl bg-slate-900/60 border-b border-white/10 px-4 py-3 flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl p-1">
+            <a
+              href="/index.html"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-md shadow-emerald-900/50"
+            >
+              <Compass className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'خريطة الجولة' : 'Map Explorer'}</span>
+            </a>
+            <a
+              href="/quiz.html"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-white/70 hover:text-white transition"
+            >
+              <Award className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'تحدي الكويز' : 'Quiz Hub'}</span>
+            </a>
+            <a
+              href="/cms.html"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-white/70 hover:text-white transition"
+            >
+              <Settings className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'محرر البيانات' : 'CMS Editor'}</span>
+            </a>
           </div>
         </div>
 
@@ -133,7 +140,7 @@ export const TourApp: React.FC<TourAppProps> = ({
           <button
             onClick={onOpenCms}
             className="p-2 rounded-xl bg-white/10 hover:bg-white/25 border border-white/20 text-white/90 transition"
-            title="CMS Editor"
+            title="CMS Editor Modal"
           >
             <Settings className="w-4 h-4" />
           </button>
