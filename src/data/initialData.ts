@@ -20,6 +20,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Sayyida Nafisa bint al-Hasan al-Anwar (762–824 CE), great-granddaughter of Imam al-Hasan ibn Ali and revered hadith scholar known as "Nafisa al-Ilm," settled in Cairo where Imam al-Shafi\'i studied under her. Following her passing in 824 CE, Abbasid governor Ubayd Allah ibn al-Sari erected the first mausoleum over her grave. Later restored by the Fatimids and Abd al-Rahman Katkhuda, the present mosque was reconstructed in 1897 CE under Khedive Abbas Helmy II, anchoring the southern start of El Ashraf Street.',
     descriptionAr: 'السيدة نفيسة بنت الحسن الأنور (١٤٥–٢٠٨ هـ / ٧٦٢–٨٢٤ م) سليلة الإمام الحسن بن علي والعالمة الزاهدة الملقبة بـ«نفيسة العلم»، وقد قدمت إلى مصر وتتلمذ وقرأ عليها الإمام الشافعي. بعد وفاتها سنة ٢٠٨ هـ بنى والي مصر العباسي عبيد الله بن السري أول ضريح على قبرها، ثم جُدد في العصر الفاطمي وعصر الأمير عبد الرحمن كتخدا، وأُعيد تشييد المسجد الحالي سنة ١٨٩٧ م في عهد الخديوي عباس حلمي الثاني ليكون نقطة البداية لمسار شارع الأشراف.',
     imageUrl: ASSETS.images.loc1,
+    audioUrl: ASSETS.audio.landmarks.loc1,
     coordinates: { x: 50, y: 10 },
     quizzes: [
       {
@@ -72,6 +73,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Constructed in 687 AH (1288 CE), this royal funerary dome was built for Sultan al-Ashraf Salah al-Din Khalil ibn Qalawun—the Bahri Mamluk ruler who liberated Acre in 1291 CE and whose royal title gave El Ashraf Street its name. Rising above a finely dressed stone lower story crowned with stepped crenellations and an Arabic inscription band, its octagonal brick drum transitions via stone muqarnas into a stately pointed brick dome.',
     descriptionAr: 'شُيدت هذه القبة الضريحية الملكية عام ٦٨٧ هـ (١٢٨٨ م) للسلطان الأشرف صلاح الدين خليل بن قلاوون، سلطان المماليك البحرية الذي فتح عكا عام ١٢٩١ م وإليه يُنسب اسم «شارع الأشراف». تقوم القبة على قاعدة حجرية مربعة تتوجها شرفات مسننة وشريط كتابي حجري، وتعلوها رقبة مثمنة من الآجر تتخللها نوافذ جصية معشقة ومقرنصات تحمل القبة.',
     imageUrl: ASSETS.images.loc2,
+    audioUrl: ASSETS.audio.landmarks.loc2,
     coordinates: { x: 30, y: 20 },
     quizzes: [
       {
@@ -124,6 +126,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Built between 682 and 683 AH (1283–1284 CE) by Sultan al-Mansur Qalawun in memory of his wife Fatima Khatun—known as Umm al-Salih, mother of Prince al-Salih Ali—this brick mausoleum originally anchored a royal madrasa complex (al-Madrasa al-Khatuniyya). Its surviving octagonal brick drum with arched window bays and circular medallions, together with its nearby minaret, forms one of the key early Bahri Mamluk ensembles on El Ashraf Street.',
     descriptionAr: 'أُنشئت هذه القبة بين عامي ٦٨٢ و٦٨٣ هـ (١٢٨٣–١٢٨٤ م) بأمر السلطان المنصور قلاوون تخليداً لزوجته فاطمة خاتون المعروفة بـ«أم الصالح» (والدة الأمير الصالح علي)، وكانت جزءاً من «المدرسة الخاتونية» الكبرى. وتُعد بقايا المبنى الآجري برقبته المثمنة وفتحاته المعقودة ومئذنته المجاورة من أوائل العمائر المملوكية البحرية في شارع الأشراف.',
     imageUrl: ASSETS.images.loc3,
+    audioUrl: ASSETS.audio.landmarks.loc3,
     coordinates: { x: 70, y: 30 },
     quizzes: [
       {
@@ -176,6 +179,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Known along El Ashraf Street as the shrine of Imam Muhammad ibn Sirin—the famed 8th-century Basran scholar of hadith and dream interpretation (d. 110 AH / 728 CE)—historical Awqaf and heritage accounts note it houses the tomb of Sufi saint Sidi Abd al-Ghani Abd Allah al-Balasi, affectionately nicknamed "Ibn Sirin" out of devotion to his mother Sirin, as recorded on the shrine\'s entrance sign. Its facade features green-and-beige horizontal masonry bands and a sculpted muqarnas cornice.',
     descriptionAr: 'يُعرف هذا المقام في شارع الأشراف باسم «مقام سيدي محمد بن سيرين مفسر الأحلام» تكريماً للإمام البصري الجليل (ت ١١٠ هـ / ٧٢٨ م)، بينما توضح مصادر التراث والأوقاف واللوحة المثبتة على الواجهة أنه يضم أيضاً مقام سيدي «عبد الغني عبد الله البلاسي» الذي لُقّب بـ«ابن سيرين» تيمناً باسم والدته «سيرين». وتتميز واجهته بمداميك حجرية ملونة بالأخضر والبيج وإفريز مقرنصات منحوت فوق المدخل.',
     imageUrl: ASSETS.images.loc4,
+    audioUrl: ASSETS.audio.landmarks.loc4,
     coordinates: { x: 40, y: 40 },
     quizzes: [
       {
@@ -228,6 +232,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Built in 527 AH (1133 CE) by \'Alam al-Amiriyya, consort of Fatimid Caliph al-Amir bi-Ahkam Allah, the Mashhad of Sayyida Ruqayya bint Ali ibn Abi Talib is one of Cairo\'s supreme Fatimid monuments. Accessed via a grand modern stone courtyard and terraced staircases, the shrine is celebrated in architectural history for its fluted brick dome, early muqarnas-precursor squinches, carved wooden maqsura, and Egypt\'s largest Fatimid carved stucco mihrab (now in the Museum of Islamic Art).',
     descriptionAr: 'بُني مشهد السيدة رقية بنت الإمام علي بن أبي طالب سنة ٥٢٧ هـ (١١٣٣ م) بأمر السيدة «علم الآمرية» زوجة الخليفة الفاطمي الآمر بأحكام الله، ويُعد من أبدع آثار العصر الفاطمي. يصعد الزائر إليه عبر فناء حجري حديث بسلالم رحبة، ويشتهر تاريخياً بقبته المضلعة، ومقرنصاته المبكرة، ومقصورته الخشبية، وبأضخم محراب جصي فاطمي مزخرف في مصر (محفوظ بمتحف الفن الإسلامي).',
     imageUrl: ASSETS.images.loc5,
+    audioUrl: ASSETS.audio.landmarks.loc5,
     coordinates: { x: 60, y: 50 },
     quizzes: [
       {
@@ -280,6 +285,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Dating to c. 514–516 AH (1120–1122 CE) in the Fatimid era, these side-by-side shrines commemorate Muhammad al-Ja\'fari (a descendant of Imam Ja\'far al-Sadiq) and Sayyida \'Atika (traditionally linked to Atika bint Zayd / the Prophet\'s family). Architecturally, Sayyida \'Atika\'s mausoleum holds the earliest surviving fluted exterior dome in Cairo, pairing with al-Ja\'fari\'s smooth dome and pioneering tiered squinch transitions that shaped later Egyptian muqarnas.',
     descriptionAr: 'تعود هاتان القببتان المتلاصقتان إلى قرابة ٥١٤–٥١٦ هـ (١١٢٠–١١٢٢ م) في العصر الفاطمي؛ وتُنسَب الأولى لمحمد الجعفري (من سلالة الإمام جعفر الصادق) والثانية للسيدة عاتكة. وتمثل قبة السيدة عاتكة معلمةً معمارية فارقة لكونها أقدم قبة خارجية مضلعة (مفصصة) باقية في القاهرة، وتجاورها قبة الجعفري الملساء فوق حنيات انتقالية أسست لتطور المقرنصات المصرية.',
     imageUrl: ASSETS.images.loc6,
+    audioUrl: ASSETS.audio.landmarks.loc6,
     coordinates: { x: 35, y: 60 },
     quizzes: [
       {
@@ -332,6 +338,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Built in 648 AH (1250 CE) by Sultana Shajarat al-Durr—the remarkable ruler who led Egypt at the pivotal transition from the Ayyubid to the Mamluk dynasty—this mausoleum stands near the Fatimid twin shrines on El Ashraf Street. Its plastered exterior rises through stepped tiers pierced by distinctive pointed-top windows to a smooth dome, while the interior preserves a priceless wooden mihrab decorated with shimmering blue-and-gold glass mosaics.',
     descriptionAr: 'أقامت السلطانة «شجرة الدر» هذا الضريح لنفسها سنة ٦٤٨ هـ (١٢٥٠ م) في المرحلة الفاصلة بين الدولتين الأيوبية والمملوكية، بعد أن أصبحت أول امرأة تتولى حكم مصر في العصر الإسلامي. يتميز المبنى بواجهته البيضاء ونوافذه المدببة الصاعدة نحو رقبة القبة، ويضم في داخله محراباً خشبياً نادراً يُعد من روائع الفسيفساء الزجاجية المذهبة والزرقاء في القاهرة.',
     imageUrl: ASSETS.images.loc7,
+    audioUrl: ASSETS.audio.landmarks.loc7,
     coordinates: { x: 65, y: 70 },
     quizzes: [
       {
@@ -384,6 +391,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Dedicated to Sayyida Sakina, daughter of Imam al-Husayn ibn Ali, this beloved sanctuary began as a Fatimid mashhad under vizier al-Ma\'mun al-Bata\'ihi. The standing historical portal and mosque core were famously rebuilt in 1173 AH (1759–1760 CE) by the great Ottoman-Mamluk patron Abd al-Rahman Katkhuda—as commemorated in the inscription band above the doorway—before later 19th- and 20th-century restorations.',
     descriptionAr: 'مقام السيدة سكينة بنت الإمام الحسين بن علي رضي الله عنهما، وقد نشأ في العصر الفاطمي على يد الوزير المأمون البطائحي، ثم جدد الأمير العثماني «عبد الرحمن كتخدا» عمارة المسجد والمدخل التاريخي سنة ١١٧٣ هـ (١٧٥٩–١٧٦٠ م) كما يظهر على اللوحة التأسيسية المنقوشة أعلى الباب، وتوالت عليه التجديدات في العصر الخديوي والحديث.',
     imageUrl: ASSETS.images.loc8,
+    audioUrl: ASSETS.audio.landmarks.loc8,
     coordinates: { x: 45, y: 80 },
     quizzes: [
       {
@@ -436,6 +444,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Registered as Islamic Monument No. 68 along El Ashraf Street, the shrine is dedicated to Muhammad al-Anwar (al-Asghar) ibn Zayd al-Ablaj ibn al-Hasan ibn Ali—noted by historians such as Ali Pasha Mubarak as the uncle of Sayyida Nafisa. Originating in the Fatimid era, the shrine was renovated by Abd al-Rahman Katkhuda (1190 AH / 1776 CE) and Ottoman governor Muhammad Pasha Malak in 1195 AH (1780–1781 CE), as recorded in the blue-and-white marble verse lintel above its wooden doorway; the adjacent prayer hall was built in 1967 CE.',
     descriptionAr: 'يُعد ضريح سيدي «محمد الأنور» (أثر مسجل رقم ٦٨) من محطات شارع الأشراف العريقة، وينتسب وفق المراجع التاريخية إلى محمد الأنور بن زيد الأبلج بن الحسن السبط (عم السيدة نفيسة رضي الله عنها). يرجع أصل القبة للعصر الفاطمي، وجدده عبد الرحمن كتخدا (١١٩٠ هـ) ثم الوالي العثماني «محمد باشا ملك» سنة ١١٩٥ هـ (١٧٨١ م) كما يوثق البيت الشعري المنقوش على اللوحة الرخامية الزرقاء أعلى الباب الخشبي، بينما أُقيم المصلى المجاور عام ١٩٦٧ م.',
     imageUrl: ASSETS.images.loc9,
+    audioUrl: ASSETS.audio.landmarks.loc9,
     coordinates: { x: 55, y: 90 },
     quizzes: [
       {
@@ -488,6 +497,7 @@ export const initialLocations: LocationItem[] = [
     descriptionEn: 'Standing at the junction of Al-Saliba and Al-Siyufiyya near the northern end of our route, the Sabil-Kuttab of Umm Abbas was commissioned in 1284 AH (1867 CE) by Princess Bamba Qadin in memory of her son, Khedive Abbas Helmy I. Registered by Egypt\'s Ministry of Tourism and Antiquities for its exceptional craftsmanship, its rare octagonal pavilion pairs gleaming white marble and Ottoman calligraphy with European Baroque-Rococo floral carvings, cast bronze grilles, and wide painted wooden eaves.',
     descriptionAr: 'يقع «سبيل وكُتّاب أم عباس» عند ملتقى شارعي الصليبة والسيوفية ليمثل المحطة الختامية لجولتنا، وقد أنشأته الأميرة «بمبة قادن» (والدة الخديوي عباس حلمي الأول) عام ١٢٨٤ هـ (١٨٦٧ م) صدقةً جارية عن ابنها. ويُعد السبيل من روائع العمارة الخديوية العثمانية بتصميمه المثمن المكسو بالرخام الأبيض، وزخارف الباروك والروكوكو، والشبابيك النحاسية المصبوبة، والرفرف الخشبي المذهب العريض.',
     imageUrl: ASSETS.images.loc10,
+    audioUrl: ASSETS.audio.landmarks.loc10,
     coordinates: { x: 50, y: 98 },
     quizzes: [
       {

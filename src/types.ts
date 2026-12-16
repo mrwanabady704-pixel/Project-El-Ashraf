@@ -27,6 +27,7 @@ export interface LocationItem {
   descriptionEn: string;
   descriptionAr: string;
   imageUrl: string;
+  audioUrl?: string;
   coordinates: { x: number; y: number }; // percentage on map
   quizzes: QuizQuestion[];
 }

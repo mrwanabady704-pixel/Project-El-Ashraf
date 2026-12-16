@@ -8,7 +8,7 @@ import { Language } from './types';
 import { initialLocations } from './data/initialData';
 import { TourApp } from './components/TourApp';
 import { QuizApp } from './pages/quiz/QuizApp';
-import { audioManager } from './utils/audio';
+import { audioManager, NarrationState } from './utils/audio';
 import { Compass, Award, Music, VolumeX } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -55,11 +55,22 @@ export default function App({ initialView }: AppProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [isMusicMuted, setIsMusicMuted] = useState<boolean>(audioManager.isMusicMuted);
+  const [narrationState, setNarrationState] = useState<NarrationState>(() =>
+    audioManager.getNarrationState()
+  );
 
-  // Initialize persistent background music once on app mount (never tears down on view switch)
+  const activeLocation = initialLocations[currentIndex] || initialLocations[0];
+
+  // Initialize persistent background music & subscribe to narration state once on mount
   useEffect(() => {
     audioManager.startMusic();
+    return audioManager.subscribeNarration(setNarrationState);
   }, []);
+
+  // Automatically sync landmark narration when active stop or language changes (persists across Tour <-> Quiz)
+  useEffect(() => {
+    audioManager.syncLandmarkNarration(activeLocation?.audioUrl, lang === 'ar');
+  }, [activeLocation?.audioUrl, lang]);
 
   // Support browser back/forward or hash changes smoothly
   useEffect(() => {
@@ -91,18 +102,33 @@ export default function App({ initialView }: AppProps) {
   };
 
   const toggleLanguage = () => {
+    const nextLang: Language = lang === 'ar' ? 'en' : 'ar';
     audioManager.ensurePlaying();
-    setLang(prev => (prev === 'ar' ? 'en' : 'ar'));
+    audioManager.syncLandmarkNarration(activeLocation?.audioUrl, nextLang === 'ar');
+    setLang(nextLang);
   };
 
   const handleToggleMusic = () => {
+    audioManager.ensurePlaying();
     const muted = audioManager.toggleMusicMute();
     setIsMusicMuted(muted);
   };
 
   const handleSelectStop = (index: number) => {
+    const nextLoc = initialLocations[index] || initialLocations[0];
     audioManager.ensurePlaying();
+    audioManager.syncLandmarkNarration(nextLoc?.audioUrl, lang === 'ar');
     setCurrentIndex(index);
+  };
+
+  const handleToggleNarration = () => {
+    audioManager.ensurePlaying();
+    audioManager.toggleNarration();
+  };
+
+  const handleReplayNarration = () => {
+    audioManager.ensurePlaying();
+    audioManager.replayNarration();
   };
 
   const handleSelectAnswer = (quizId: string, optionIdx: number, correctIdx: number) => {
@@ -212,6 +238,9 @@ export default function App({ initialView }: AppProps) {
                     onSelectIndex={handleSelectStop}
                     selectedAnswers={selectedAnswers}
                     onSelectAnswer={handleSelectAnswer}
+                    narrationState={narrationState}
+                    onToggleNarration={handleToggleNarration}
+                    onReplayNarration={handleReplayNarration}
                   />
                 </motion.div>
               ) : (

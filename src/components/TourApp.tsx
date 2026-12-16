@@ -1,9 +1,11 @@
 import React from 'react';
 import { LocationItem, Language } from '../types';
 import { ASSETS } from '../data/assetManifest';
+import { NarrationState } from '../utils/audio';
 import {
   MapPin, ChevronLeft, ChevronRight,
-  CheckCircle, XCircle, Award, ShieldAlert
+  CheckCircle, XCircle, Award, ShieldAlert,
+  Play, Pause, RotateCcw, Headphones
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -14,6 +16,16 @@ interface TourAppProps {
   onSelectIndex: (index: number) => void;
   selectedAnswers: Record<string, number>;
   onSelectAnswer: (quizId: string, optionIdx: number, correctIdx: number) => void;
+  narrationState: NarrationState;
+  onToggleNarration: () => void;
+  onReplayNarration: () => void;
+}
+
+function formatAudioTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds <= 0) return '0:00';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
 export const TourApp: React.FC<TourAppProps> = ({
@@ -22,7 +34,10 @@ export const TourApp: React.FC<TourAppProps> = ({
   currentIndex,
   onSelectIndex,
   selectedAnswers,
-  onSelectAnswer
+  onSelectAnswer,
+  narrationState,
+  onToggleNarration,
+  onReplayNarration,
 }) => {
   const currentLocation = locations[currentIndex] || locations[0];
 
@@ -144,6 +159,90 @@ export const TourApp: React.FC<TourAppProps> = ({
               <h2 className="text-xl font-extrabold text-white tracking-tight leading-snug [text-wrap:balance]">
                 {lang === 'ar' ? currentLocation.titleAr : currentLocation.titleEn}
               </h2>
+
+              {/* Arabic Landmark Voice Narration Strip */}
+              {lang === 'ar' && currentLocation.audioUrl && (
+                <div className="bg-black/30 border border-white/10 rounded-2xl p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Headphones className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-white truncate">
+                          {narrationState.isPlaying
+                            ? 'التسجيل الصوتي للمعلم قيد التشغيل'
+                            : narrationState.needsTapToPlay
+                              ? 'اضغط للاستماع إلى شرح المعلم'
+                              : 'التسجيل الصوتي للمعلم متوقف'}
+                        </p>
+                        <p className="text-[11px] text-white/55 tabular-nums">
+                          {formatAudioTime(narrationState.currentTime)} / {formatAudioTime(narrationState.duration)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={onReplayNarration}
+                        aria-label="إعادة تشغيل التسجيل"
+                        className="min-w-[44px] min-h-[44px] rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 flex items-center justify-center transition-colors"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={onToggleNarration}
+                        aria-label={narrationState.isPlaying ? 'إيقاف التسجيل مؤقتاً' : 'تشغيل التسجيل'}
+                        className="min-h-[44px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {narrationState.isPlaying ? (
+                          <>
+                            <Pause className="w-4 h-4" />
+                            <span>إيقاف</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="w-4 h-4" />
+                            <span>استمع</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={
+                      narrationState.duration > 0
+                        ? Math.round(Math.min(100, (narrationState.currentTime / narrationState.duration) * 100))
+                        : 0
+                    }
+                    aria-label="تقدم التسجيل الصوتي"
+                    className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden"
+                  >
+                    <svg viewBox="0 0 100 4" preserveAspectRatio="none" className="w-full h-full block">
+                      <rect
+                        x={
+                          narrationState.duration > 0
+                            ? 100 - Math.min(100, (narrationState.currentTime / narrationState.duration) * 100)
+                            : 100
+                        }
+                        y="0"
+                        width={
+                          narrationState.duration > 0
+                            ? Math.min(100, (narrationState.currentTime / narrationState.duration) * 100)
+                            : 0
+                        }
+                        height="4"
+                        className="fill-emerald-400 transition-all duration-200"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              )}
 
               {/* Single-Column Verified Historical Facts */}
               {(eraText || patronText || archText) && (
