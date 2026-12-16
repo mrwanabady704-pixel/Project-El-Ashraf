@@ -5,7 +5,7 @@ import { ASSETS } from '../data/assetManifest';
 import {
   MapPin, ChevronLeft, ChevronRight,
   CheckCircle, XCircle, Award, Settings, ShieldAlert, Compass,
-  Music, Volume2, VolumeX, Play, Square
+  Music, Volume2, VolumeX, Play, Square, SlidersHorizontal
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -19,24 +19,18 @@ interface TourAppProps {
 
 function buildVoiceScript(loc: LocationItem, lang: Language): string {
   if (lang === 'ar') {
-    const parts = [
-      loc.titleAr.replace(/^\d+\.\s*/, ''),
-      loc.eraAr ? `العصر والتاريخ: ${loc.eraAr}.` : '',
-      loc.patronAr ? `المنشئ: ${loc.patronAr}.` : '',
-      loc.architectureAr ? `العمارة: ${loc.architectureAr}.` : '',
-      loc.descriptionAr
-    ].filter(Boolean);
-    return parts.join(' ');
+    if (loc.voiceScriptAr && loc.voiceScriptAr.trim()) {
+      return loc.voiceScriptAr.trim();
+    }
+    const cleanTitle = loc.titleAr.replace(/^\d+\.\s*/, '');
+    return `${cleanTitle}. ${loc.descriptionAr}`;
   }
 
-  const parts = [
-    loc.titleEn.replace(/^\d+\.\s*/, ''),
-    loc.eraEn ? `Era and date: ${loc.eraEn}.` : '',
-    loc.patronEn ? `Patron: ${loc.patronEn}.` : '',
-    loc.architectureEn ? `Architecture: ${loc.architectureEn}.` : '',
-    loc.descriptionEn
-  ].filter(Boolean);
-  return parts.join(' ');
+  if (loc.voiceScriptEn && loc.voiceScriptEn.trim()) {
+    return loc.voiceScriptEn.trim();
+  }
+  const cleanTitle = loc.titleEn.replace(/^\d+\.\s*/, '');
+  return `${cleanTitle}. ${loc.descriptionEn}`;
 }
 
 export const TourApp: React.FC<TourAppProps> = ({
@@ -52,19 +46,39 @@ export const TourApp: React.FC<TourAppProps> = ({
   const [isMusicMuted, setIsMusicMuted] = useState<boolean>(audioManager.isMusicMuted);
   const [isVoiceMuted, setIsVoiceMuted] = useState<boolean>(audioManager.isVoiceMuted);
   const [isSpeaking, setIsSpeaking] = useState<boolean>(audioManager.isSpeaking);
+  const [showVoiceSettings, setShowVoiceSettings] = useState<boolean>(false);
+  const [voiceRate, setVoiceRate] = useState<number>(() => audioManager.getVoicePrefs().rate);
+  const [selectedVoiceUri, setSelectedVoiceUri] = useState<string>(() => {
+    const prefs = audioManager.getVoicePrefs();
+    return lang === 'ar' ? prefs.voiceUriAr : prefs.voiceUriEn;
+  });
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>(() =>
+    audioManager.getAvailableVoices(lang)
+  );
 
   const currentLocation = locations[currentIndex] || locations[0];
 
-  // Start background music on mount and listen to speech state changes
+  // Start background music on mount and listen to speech state & available device voices
   useEffect(() => {
     audioManager.startMusic();
-    const unsubscribe = audioManager.subscribeSpeechState(setIsSpeaking);
+    const unsubSpeech = audioManager.subscribeSpeechState(setIsSpeaking);
+    const unsubVoices = audioManager.subscribeVoices(() => {
+      setAvailableVoices(audioManager.getAvailableVoices(lang));
+    });
     return () => {
-      unsubscribe();
+      unsubSpeech();
+      unsubVoices();
       audioManager.stopSpeech();
       audioManager.stopMusic();
     };
-  }, []);
+  }, [lang]);
+
+  // Keep voice picker list and selected URI synced when language switches
+  useEffect(() => {
+    setAvailableVoices(audioManager.getAvailableVoices(lang));
+    const prefs = audioManager.getVoicePrefs();
+    setSelectedVoiceUri(lang === 'ar' ? prefs.voiceUriAr : prefs.voiceUriEn);
+  }, [lang]);
 
   // Auto-read location description whenever stop or language changes
   useEffect(() => {
@@ -98,6 +112,25 @@ export const TourApp: React.FC<TourAppProps> = ({
       setIsVoiceMuted(muted);
     }
     if (currentLocation) {
+      audioManager.speak(buildVoiceScript(currentLocation, lang), lang);
+    }
+  };
+
+  const handleVoiceChange = (voiceURI: string) => {
+    audioManager.setPreferredVoice(lang, voiceURI);
+    setSelectedVoiceUri(voiceURI);
+    if (!isVoiceMuted && currentLocation) {
+      audioManager.speak(buildVoiceScript(currentLocation, lang), lang);
+    }
+  };
+
+  const handleRateChange = (newRate: number) => {
+    audioManager.setVoiceRate(newRate);
+    setVoiceRate(newRate);
+  };
+
+  const handleRateCommit = () => {
+    if (!isVoiceMuted && isSpeaking && currentLocation) {
       audioManager.speak(buildVoiceScript(currentLocation, lang), lang);
     }
   };
@@ -288,14 +321,14 @@ export const TourApp: React.FC<TourAppProps> = ({
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 shrink-0">
                     <img
                       src={ASSETS.images.marwanAvatar}
-                      alt="Marwan the Masked Face Guide"
+                      alt="Marwan Tour Guide"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover rounded-[10px]"
                     />
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-xs font-bold text-white truncate">
-                      {lang === 'ar' ? 'مروان المقنع يروي:' : 'Marwan Narrates:'}
+                      {lang === 'ar' ? 'مروان يروي لك:' : 'Marwan Guides You:'}
                     </h3>
                     <p className="text-[11px] text-emerald-300 truncate">
                       {lang === 'ar' ? currentLocation.subtitleAr : currentLocation.subtitleEn}
@@ -317,23 +350,93 @@ export const TourApp: React.FC<TourAppProps> = ({
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleReplayOrStopVoice}
-                    className={`flex items-center gap-2 px-3.5 min-h-[40px] rounded-xl border text-xs font-semibold transition whitespace-nowrap shrink-0 ${
-                      isSpeaking
-                        ? 'bg-emerald-600 text-white border-emerald-400/60 shadow-md shadow-emerald-950/60'
-                        : 'bg-white/10 hover:bg-white/20 text-white/90 border-white/15'
-                    }`}
-                  >
-                    {isSpeaking ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    <span>
-                      {isSpeaking
-                        ? (lang === 'ar' ? 'إيقاف الشرح الصوتي' : 'Stop Voice Guide')
-                        : (lang === 'ar' ? 'تشغيل الشرح الصوتي' : 'Play Voice Guide')}
-                    </span>
-                  </button>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={handleReplayOrStopVoice}
+                      className={`flex items-center gap-2 px-3.5 min-h-[40px] rounded-xl border text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                        isSpeaking
+                          ? 'bg-emerald-600 text-white border-emerald-400/60 shadow-md shadow-emerald-950/60'
+                          : 'bg-white/10 hover:bg-white/20 text-white/90 border-white/15'
+                      }`}
+                    >
+                      {isSpeaking ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                      <span>
+                        {isSpeaking
+                          ? (lang === 'ar' ? 'إيقاف الشرح الصوتي' : 'Stop Voice Guide')
+                          : (lang === 'ar' ? 'استمع إلى مروان' : 'Listen to Marwan')}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowVoiceSettings(prev => !prev)}
+                      aria-expanded={showVoiceSettings}
+                      className={`flex items-center gap-1.5 px-3 min-h-[40px] rounded-xl border text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                        showVoiceSettings
+                          ? 'bg-emerald-600/25 border-emerald-500/45 text-emerald-200'
+                          : 'bg-white/5 hover:bg-white/15 text-white/75 border-white/10'
+                      }`}
+                    >
+                      <SlidersHorizontal className="w-3.5 h-3.5" />
+                      <span>{lang === 'ar' ? 'ضبط الصوت' : 'Voice Tuning'}</span>
+                    </button>
+                  </div>
                 </div>
+
+                {/* Voice Tuning Drawer (Voice Picker & Speaking Pace Slider) */}
+                {showVoiceSettings && (
+                  <div className="rounded-2xl bg-black/35 border border-white/10 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div className="space-y-1.5">
+                      <label htmlFor="voice-picker" className="block font-semibold text-emerald-400">
+                        {lang === 'ar' ? 'اختيار نبرة الصوت على جهازك' : 'Device Voice Selection'}
+                      </label>
+                      <select
+                        id="voice-picker"
+                        value={selectedVoiceUri}
+                        onChange={(e) => handleVoiceChange(e.target.value)}
+                        className="w-full min-h-[40px] rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
+                      >
+                        <option value="">
+                          {lang === 'ar' ? 'تلقائي (أوضح صوت متاح)' : 'Auto (Clearest Voice)'}
+                        </option>
+                        {availableVoices.map(voice => (
+                          <option key={voice.voiceURI} value={voice.voiceURI}>
+                            {voice.name} ({voice.lang})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <label htmlFor="voice-pace" className="font-semibold text-emerald-400">
+                          {lang === 'ar' ? 'سرعة الإلقاء' : 'Speaking Pace'}
+                        </label>
+                        <span className="text-white/80 font-mono tabular-nums">
+                          {voiceRate.toFixed(2)}x
+                        </span>
+                      </div>
+                      <input
+                        id="voice-pace"
+                        type="range"
+                        min={0.75}
+                        max={1.15}
+                        step={0.05}
+                        value={voiceRate}
+                        onChange={(e) => handleRateChange(parseFloat(e.target.value))}
+                        onMouseUp={handleRateCommit}
+                        onTouchEnd={handleRateCommit}
+                        className="w-full accent-emerald-500 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-white/50">
+                        <span>{lang === 'ar' ? 'هادئ ومتمهل' : 'Calm'}</span>
+                        <span>{lang === 'ar' ? 'متوازن' : 'Guided'}</span>
+                        <span>{lang === 'ar' ? 'سريع' : 'Crisp'}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight [text-wrap:balance]">
                   {lang === 'ar' ? currentLocation.titleAr : currentLocation.titleEn}

@@ -308,6 +308,28 @@ export const CmsEditorModal: React.FC<CmsEditorModalProps> = ({
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">Voice Tour Script (English)</label>
+                        <textarea
+                          rows={3}
+                          value={current.voiceScriptEn || ''}
+                          onChange={(e) => handleFieldChange('voiceScriptEn', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">نص المرشد الصوتي (بالعربية)</label>
+                        <textarea
+                          rows={3}
+                          value={current.voiceScriptAr || ''}
+                          onChange={(e) => handleFieldChange('voiceScriptAr', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 text-right"
+                          dir="rtl"
+                        />
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-xs font-semibold text-white/70 mb-1">Image URL / Asset Path</label>
                       <div className="flex gap-2">

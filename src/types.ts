@@ -24,6 +24,8 @@ export interface LocationItem {
   architectureAr?: string;
   sourceNoteEn?: string;
   sourceNoteAr?: string;
+  voiceScriptEn?: string;
+  voiceScriptAr?: string;
   descriptionEn: string;
   descriptionAr: string;
   imageUrl: string;
