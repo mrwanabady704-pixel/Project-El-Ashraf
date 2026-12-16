@@ -14,6 +14,18 @@ export const ASSETS = {
       loc8: '/assets/aistudio/Wed-Dec-16-2026-15_54_23-10-07086e4b_e2c18d87.mp3', // 8. مسجد السيدة سكينة
       loc9: '/assets/aistudio/Wed-Dec-16-2026-15_55_48-4-b4ab6f40_91e09ae5.mp3', // 9. مسجد سيدي محمد الأنور
       loc10: '/assets/aistudio/Wed-Dec-16-2026-15_56_52-5-b079adea_c5b353b3.mp3', // 10. سبيل أم عباس
+    },
+    landmarksEn: {
+      loc1: '/assets/aistudio/Wed-Dec-16-2026-16_20_58-6-acaef0ab_fbd40852.mp3', // 1. Al-Sayyida Nafisa Mosque
+      loc2: '/assets/aistudio/Wed-Dec-16-2026-16_21_39-7-48b7f814_2ae5a0f4.mp3', // 2. Dome of Al-Ashraf Khalil ibn Qalawun
+      loc3: '/assets/aistudio/Wed-Dec-16-2026-16_22_19-8-cc7ffa83_25789237.mp3', // 3. Dome of Fatima Khatun (Umm al-Salih)
+      loc4: '/assets/aistudio/Wed-Dec-16-2026-16_22_56-9-8de9df51_22da7fa9.mp3', // 4. Maqam Muhammad ibn Sirin
+      loc5: '/assets/aistudio/Wed-Dec-16-2026-16_24_22-5-ee879e51_68bc6e0a.mp3', // 5. Mashhad of Al-Sayyida Ruqayya
+      loc6: '/assets/aistudio/fv_gojo-satoru_1797453559484_fq6mzw_dfdd8f5b.mp3', // 6. Twin Domes of Al-Ja'fari & Sayyida 'Atika
+      loc7: '/assets/aistudio/fv_gojo-satoru_1797453622140_7rf5on_3cf32130.mp3', // 7. Dome of Shajarat al-Durr
+      loc8: '/assets/aistudio/fv_gojo-satoru_1797453668420_r4c9ky_eb657a02.mp3', // 8. Mosque of Al-Sayyida Sakina
+      loc9: '/assets/aistudio/fv_gojo-satoru_1797454114217_w1zggt_141b9c18.mp3', // 9. Mosque of Sidi Muhammad al-Anwar
+      loc10: '/assets/aistudio/fv_gojo-satoru_1797453715863_p1do3i_1529627a.mp3', // 10. Sabil-Kuttab of Umm Abbas
     }
   },
   images: {

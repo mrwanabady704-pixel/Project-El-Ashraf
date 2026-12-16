@@ -57,6 +57,11 @@ export const TourApp: React.FC<TourAppProps> = ({
   const patronText = lang === 'ar' ? currentLocation.patronAr : currentLocation.patronEn;
   const archText = lang === 'ar' ? currentLocation.architectureAr : currentLocation.architectureEn;
   const sourceText = lang === 'ar' ? currentLocation.sourceNoteAr : currentLocation.sourceNoteEn;
+  const activeAudioUrl = lang === 'ar' ? currentLocation.audioUrl : currentLocation.audioUrlEn;
+  const progressPct =
+    narrationState.duration > 0
+      ? Math.min(100, (narrationState.currentTime / narrationState.duration) * 100)
+      : 0;
 
   return (
     <main className="px-3.5 pt-4 pb-10 space-y-4">
@@ -80,6 +85,7 @@ export const TourApp: React.FC<TourAppProps> = ({
             <button
               key={loc.id}
               type="button"
+              data-narration-control="true"
               onClick={() => onSelectIndex(idx)}
               className={`flex-shrink-0 px-3 min-h-[44px] rounded-xl text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap ${
                 currentIndex === idx
@@ -160,21 +166,32 @@ export const TourApp: React.FC<TourAppProps> = ({
                 {lang === 'ar' ? currentLocation.titleAr : currentLocation.titleEn}
               </h2>
 
-              {/* Arabic Landmark Voice Narration Strip */}
-              {lang === 'ar' && currentLocation.audioUrl && (
+              {/* Bilingual Landmark Voice Narration Strip */}
+              {activeAudioUrl && (
                 <div className="bg-black/30 border border-white/10 rounded-2xl p-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <Headphones className="w-4 h-4 text-emerald-400 shrink-0" />
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-white truncate">
-                          {narrationState.isPlaying
-                            ? 'التسجيل الصوتي للمعلم قيد التشغيل'
-                            : narrationState.needsTapToPlay
-                              ? 'اضغط للاستماع إلى شرح المعلم'
-                              : 'التسجيل الصوتي للمعلم متوقف'}
+                          {lang === 'ar'
+                            ? narrationState.isPlaying
+                              ? 'التسجيل الصوتي للمعلم قيد التشغيل'
+                              : narrationState.needsTapToPlay
+                                ? 'اضغط للاستماع إلى شرح المعلم'
+                                : 'التسجيل الصوتي للمعلم متوقف'
+                            : narrationState.isPlaying
+                              ? 'Landmark narration playing'
+                              : narrationState.needsTapToPlay
+                                ? 'Tap to listen to landmark guide'
+                                : 'Landmark narration paused'}
                         </p>
-                        <p className="text-[11px] text-white/55 tabular-nums">
+                        <p
+                          dir="ltr"
+                          className={`text-[11px] text-white/55 tabular-nums ${
+                            lang === 'ar' ? 'text-right' : 'text-left'
+                          }`}
+                        >
                           {formatAudioTime(narrationState.currentTime)} / {formatAudioTime(narrationState.duration)}
                         </p>
                       </div>
@@ -183,28 +200,38 @@ export const TourApp: React.FC<TourAppProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
+                        data-narration-control="true"
                         onClick={onReplayNarration}
-                        aria-label="إعادة تشغيل التسجيل"
-                        className="min-w-[44px] min-h-[44px] rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 flex items-center justify-center transition-colors"
+                        aria-label={lang === 'ar' ? 'إعادة تشغيل التسجيل' : 'Replay narration'}
+                        className="min-w-[44px] min-h-[44px] rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                       >
                         <RotateCcw className="w-4 h-4" />
                       </button>
 
                       <button
                         type="button"
+                        data-narration-control="true"
                         onClick={onToggleNarration}
-                        aria-label={narrationState.isPlaying ? 'إيقاف التسجيل مؤقتاً' : 'تشغيل التسجيل'}
-                        className="min-h-[44px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                        aria-label={
+                          lang === 'ar'
+                            ? narrationState.isPlaying
+                              ? 'إيقاف التسجيل مؤقتاً'
+                              : 'تشغيل التسجيل'
+                            : narrationState.isPlaying
+                              ? 'Pause narration'
+                              : 'Play narration'
+                        }
+                        className="min-h-[44px] px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
                       >
                         {narrationState.isPlaying ? (
                           <>
                             <Pause className="w-4 h-4" />
-                            <span>إيقاف</span>
+                            <span>{lang === 'ar' ? 'إيقاف' : 'Pause'}</span>
                           </>
                         ) : (
                           <>
                             <Play className="w-4 h-4" />
-                            <span>استمع</span>
+                            <span>{lang === 'ar' ? 'استمع' : 'Listen'}</span>
                           </>
                         )}
                       </button>
@@ -215,27 +242,15 @@ export const TourApp: React.FC<TourAppProps> = ({
                     role="progressbar"
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={
-                      narrationState.duration > 0
-                        ? Math.round(Math.min(100, (narrationState.currentTime / narrationState.duration) * 100))
-                        : 0
-                    }
-                    aria-label="تقدم التسجيل الصوتي"
+                    aria-valuenow={Math.round(progressPct)}
+                    aria-label={lang === 'ar' ? 'تقدم التسجيل الصوتي' : 'Narration progress'}
                     className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden"
                   >
                     <svg viewBox="0 0 100 4" preserveAspectRatio="none" className="w-full h-full block">
                       <rect
-                        x={
-                          narrationState.duration > 0
-                            ? 100 - Math.min(100, (narrationState.currentTime / narrationState.duration) * 100)
-                            : 100
-                        }
+                        x={lang === 'ar' ? 100 - progressPct : 0}
                         y="0"
-                        width={
-                          narrationState.duration > 0
-                            ? Math.min(100, (narrationState.currentTime / narrationState.duration) * 100)
-                            : 0
-                        }
+                        width={progressPct}
                         height="4"
                         className="fill-emerald-400 transition-all duration-200"
                       />
@@ -393,6 +408,7 @@ export const TourApp: React.FC<TourAppProps> = ({
           <div className="flex items-center justify-between pt-2 pb-6 gap-2.5">
             <button
               type="button"
+              data-narration-control="true"
               onClick={handlePrev}
               disabled={currentIndex === 0}
               className={`flex-1 flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-2xl font-bold text-xs transition shadow-lg whitespace-nowrap ${
@@ -407,6 +423,7 @@ export const TourApp: React.FC<TourAppProps> = ({
 
             <button
               type="button"
+              data-narration-control="true"
               onClick={handleNext}
               disabled={currentIndex === locations.length - 1}
               className={`flex-1 flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-2xl font-bold text-xs transition shadow-xl whitespace-nowrap ${

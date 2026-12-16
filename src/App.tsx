@@ -4,7 +4,7 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { Language } from './types';
+import { Language, LocationItem } from './types';
 import { initialLocations } from './data/initialData';
 import { TourApp } from './components/TourApp';
 import { QuizApp } from './pages/quiz/QuizApp';
@@ -17,6 +17,10 @@ export type AppView = 'tour' | 'quiz';
 
 interface AppProps {
   initialView?: AppView;
+}
+
+function getLocationAudioUrl(location: LocationItem | undefined, lang: Language): string | undefined {
+  return lang === 'ar' ? location?.audioUrl : location?.audioUrlEn;
 }
 
 function resolveInitialView(propView?: AppView): AppView {
@@ -60,6 +64,7 @@ export default function App({ initialView }: AppProps) {
   );
 
   const activeLocation = initialLocations[currentIndex] || initialLocations[0];
+  const activeAudioUrl = getLocationAudioUrl(activeLocation, lang);
 
   // Initialize persistent background music & subscribe to narration state once on mount
   useEffect(() => {
@@ -69,8 +74,8 @@ export default function App({ initialView }: AppProps) {
 
   // Automatically sync landmark narration when active stop or language changes (persists across Tour <-> Quiz)
   useEffect(() => {
-    audioManager.syncLandmarkNarration(activeLocation?.audioUrl, lang === 'ar');
-  }, [activeLocation?.audioUrl, lang]);
+    audioManager.syncLandmarkNarration(activeAudioUrl, Boolean(activeAudioUrl));
+  }, [activeAudioUrl]);
 
   // Support browser back/forward or hash changes smoothly
   useEffect(() => {
@@ -103,8 +108,9 @@ export default function App({ initialView }: AppProps) {
 
   const toggleLanguage = () => {
     const nextLang: Language = lang === 'ar' ? 'en' : 'ar';
+    const nextAudioUrl = getLocationAudioUrl(activeLocation, nextLang);
+    audioManager.syncLandmarkNarration(nextAudioUrl, Boolean(nextAudioUrl));
     audioManager.ensurePlaying();
-    audioManager.syncLandmarkNarration(activeLocation?.audioUrl, nextLang === 'ar');
     setLang(nextLang);
   };
 
@@ -116,19 +122,20 @@ export default function App({ initialView }: AppProps) {
 
   const handleSelectStop = (index: number) => {
     const nextLoc = initialLocations[index] || initialLocations[0];
+    const nextAudioUrl = getLocationAudioUrl(nextLoc, lang);
+    audioManager.syncLandmarkNarration(nextAudioUrl, Boolean(nextAudioUrl));
     audioManager.ensurePlaying();
-    audioManager.syncLandmarkNarration(nextLoc?.audioUrl, lang === 'ar');
     setCurrentIndex(index);
   };
 
   const handleToggleNarration = () => {
-    audioManager.ensurePlaying();
     audioManager.toggleNarration();
+    audioManager.ensurePlaying();
   };
 
   const handleReplayNarration = () => {
-    audioManager.ensurePlaying();
     audioManager.replayNarration();
+    audioManager.ensurePlaying();
   };
 
   const handleSelectAnswer = (quizId: string, optionIdx: number, correctIdx: number) => {
@@ -209,8 +216,10 @@ export default function App({ initialView }: AppProps) {
 
               <button
                 type="button"
+                data-narration-control="true"
                 onClick={toggleLanguage}
-                className="min-w-[44px] px-2.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition-colors whitespace-nowrap shrink-0 flex items-center justify-center"
+                aria-label={lang === 'ar' ? 'Switch language to English' : 'التبديل إلى اللغة العربية'}
+                className="min-w-[44px] px-2.5 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold transition-colors whitespace-nowrap shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 {lang === 'ar' ? 'EN' : 'AR'}
               </button>

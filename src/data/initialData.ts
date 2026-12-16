@@ -21,6 +21,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'السيدة نفيسة بنت الحسن الأنور (١٤٥–٢٠٨ هـ / ٧٦٢–٨٢٤ م) سليلة الإمام الحسن بن علي والعالمة الزاهدة الملقبة بـ«نفيسة العلم»، وقد قدمت إلى مصر وتتلمذ وقرأ عليها الإمام الشافعي. بعد وفاتها سنة ٢٠٨ هـ بنى والي مصر العباسي عبيد الله بن السري أول ضريح على قبرها، ثم جُدد في العصر الفاطمي وعصر الأمير عبد الرحمن كتخدا، وأُعيد تشييد المسجد الحالي سنة ١٨٩٧ م في عهد الخديوي عباس حلمي الثاني ليكون نقطة البداية لمسار شارع الأشراف.',
     imageUrl: ASSETS.images.loc1,
     audioUrl: ASSETS.audio.landmarks.loc1,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc1,
     coordinates: { x: 50, y: 10 },
     quizzes: [
       {
@@ -74,6 +75,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'شُيدت هذه القبة الضريحية الملكية عام ٦٨٧ هـ (١٢٨٨ م) للسلطان الأشرف صلاح الدين خليل بن قلاوون، سلطان المماليك البحرية الذي فتح عكا عام ١٢٩١ م وإليه يُنسب اسم «شارع الأشراف». تقوم القبة على قاعدة حجرية مربعة تتوجها شرفات مسننة وشريط كتابي حجري، وتعلوها رقبة مثمنة من الآجر تتخللها نوافذ جصية معشقة ومقرنصات تحمل القبة.',
     imageUrl: ASSETS.images.loc2,
     audioUrl: ASSETS.audio.landmarks.loc2,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc2,
     coordinates: { x: 30, y: 20 },
     quizzes: [
       {
@@ -127,6 +129,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'أُنشئت هذه القبة بين عامي ٦٨٢ و٦٨٣ هـ (١٢٨٣–١٢٨٤ م) بأمر السلطان المنصور قلاوون تخليداً لزوجته فاطمة خاتون المعروفة بـ«أم الصالح» (والدة الأمير الصالح علي)، وكانت جزءاً من «المدرسة الخاتونية» الكبرى. وتُعد بقايا المبنى الآجري برقبته المثمنة وفتحاته المعقودة ومئذنته المجاورة من أوائل العمائر المملوكية البحرية في شارع الأشراف.',
     imageUrl: ASSETS.images.loc3,
     audioUrl: ASSETS.audio.landmarks.loc3,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc3,
     coordinates: { x: 70, y: 30 },
     quizzes: [
       {
@@ -180,6 +183,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'يُعرف هذا المقام في شارع الأشراف باسم «مقام سيدي محمد بن سيرين مفسر الأحلام» تكريماً للإمام البصري الجليل (ت ١١٠ هـ / ٧٢٨ م)، بينما توضح مصادر التراث والأوقاف واللوحة المثبتة على الواجهة أنه يضم أيضاً مقام سيدي «عبد الغني عبد الله البلاسي» الذي لُقّب بـ«ابن سيرين» تيمناً باسم والدته «سيرين». وتتميز واجهته بمداميك حجرية ملونة بالأخضر والبيج وإفريز مقرنصات منحوت فوق المدخل.',
     imageUrl: ASSETS.images.loc4,
     audioUrl: ASSETS.audio.landmarks.loc4,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc4,
     coordinates: { x: 40, y: 40 },
     quizzes: [
       {
@@ -233,6 +237,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'بُني مشهد السيدة رقية بنت الإمام علي بن أبي طالب سنة ٥٢٧ هـ (١١٣٣ م) بأمر السيدة «علم الآمرية» زوجة الخليفة الفاطمي الآمر بأحكام الله، ويُعد من أبدع آثار العصر الفاطمي. يصعد الزائر إليه عبر فناء حجري حديث بسلالم رحبة، ويشتهر تاريخياً بقبته المضلعة، ومقرنصاته المبكرة، ومقصورته الخشبية، وبأضخم محراب جصي فاطمي مزخرف في مصر (محفوظ بمتحف الفن الإسلامي).',
     imageUrl: ASSETS.images.loc5,
     audioUrl: ASSETS.audio.landmarks.loc5,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc5,
     coordinates: { x: 60, y: 50 },
     quizzes: [
       {
@@ -286,6 +291,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'تعود هاتان القببتان المتلاصقتان إلى قرابة ٥١٤–٥١٦ هـ (١١٢٠–١١٢٢ م) في العصر الفاطمي؛ وتُنسَب الأولى لمحمد الجعفري (من سلالة الإمام جعفر الصادق) والثانية للسيدة عاتكة. وتمثل قبة السيدة عاتكة معلمةً معمارية فارقة لكونها أقدم قبة خارجية مضلعة (مفصصة) باقية في القاهرة، وتجاورها قبة الجعفري الملساء فوق حنيات انتقالية أسست لتطور المقرنصات المصرية.',
     imageUrl: ASSETS.images.loc6,
     audioUrl: ASSETS.audio.landmarks.loc6,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc6,
     coordinates: { x: 35, y: 60 },
     quizzes: [
       {
@@ -339,6 +345,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'أقامت السلطانة «شجرة الدر» هذا الضريح لنفسها سنة ٦٤٨ هـ (١٢٥٠ م) في المرحلة الفاصلة بين الدولتين الأيوبية والمملوكية، بعد أن أصبحت أول امرأة تتولى حكم مصر في العصر الإسلامي. يتميز المبنى بواجهته البيضاء ونوافذه المدببة الصاعدة نحو رقبة القبة، ويضم في داخله محراباً خشبياً نادراً يُعد من روائع الفسيفساء الزجاجية المذهبة والزرقاء في القاهرة.',
     imageUrl: ASSETS.images.loc7,
     audioUrl: ASSETS.audio.landmarks.loc7,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc7,
     coordinates: { x: 65, y: 70 },
     quizzes: [
       {
@@ -392,6 +399,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'مقام السيدة سكينة بنت الإمام الحسين بن علي رضي الله عنهما، وقد نشأ في العصر الفاطمي على يد الوزير المأمون البطائحي، ثم جدد الأمير العثماني «عبد الرحمن كتخدا» عمارة المسجد والمدخل التاريخي سنة ١١٧٣ هـ (١٧٥٩–١٧٦٠ م) كما يظهر على اللوحة التأسيسية المنقوشة أعلى الباب، وتوالت عليه التجديدات في العصر الخديوي والحديث.',
     imageUrl: ASSETS.images.loc8,
     audioUrl: ASSETS.audio.landmarks.loc8,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc8,
     coordinates: { x: 45, y: 80 },
     quizzes: [
       {
@@ -445,6 +453,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'يُعد ضريح سيدي «محمد الأنور» (أثر مسجل رقم ٦٨) من محطات شارع الأشراف العريقة، وينتسب وفق المراجع التاريخية إلى محمد الأنور بن زيد الأبلج بن الحسن السبط (عم السيدة نفيسة رضي الله عنها). يرجع أصل القبة للعصر الفاطمي، وجدده عبد الرحمن كتخدا (١١٩٠ هـ) ثم الوالي العثماني «محمد باشا ملك» سنة ١١٩٥ هـ (١٧٨١ م) كما يوثق البيت الشعري المنقوش على اللوحة الرخامية الزرقاء أعلى الباب الخشبي، بينما أُقيم المصلى المجاور عام ١٩٦٧ م.',
     imageUrl: ASSETS.images.loc9,
     audioUrl: ASSETS.audio.landmarks.loc9,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc9,
     coordinates: { x: 55, y: 90 },
     quizzes: [
       {
@@ -498,6 +507,7 @@ export const initialLocations: LocationItem[] = [
     descriptionAr: 'يقع «سبيل وكُتّاب أم عباس» عند ملتقى شارعي الصليبة والسيوفية ليمثل المحطة الختامية لجولتنا، وقد أنشأته الأميرة «بمبة قادن» (والدة الخديوي عباس حلمي الأول) عام ١٢٨٤ هـ (١٨٦٧ م) صدقةً جارية عن ابنها. ويُعد السبيل من روائع العمارة الخديوية العثمانية بتصميمه المثمن المكسو بالرخام الأبيض، وزخارف الباروك والروكوكو، والشبابيك النحاسية المصبوبة، والرفرف الخشبي المذهب العريض.',
     imageUrl: ASSETS.images.loc10,
     audioUrl: ASSETS.audio.landmarks.loc10,
+    audioUrlEn: ASSETS.audio.landmarksEn.loc10,
     coordinates: { x: 50, y: 98 },
     quizzes: [
       {

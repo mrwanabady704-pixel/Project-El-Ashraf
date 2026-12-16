@@ -21,6 +21,8 @@ class AudioManager {
   private gestureHookAttached = false;
   private shouldPlayMusic = false;
   private pendingNarrationPlay = false;
+  private narrationAutoplayBlocked = false;
+  private playRequestId = 0;
   private narrationEnabled = true;
   private activeNarrationUrl: string | undefined = undefined;
   private targetMusicVolume = BASE_MUSIC_VOLUME;
@@ -66,6 +68,8 @@ class AudioManager {
 
       narr.addEventListener('play', () => {
         this.pendingNarrationPlay = false;
+        this.narrationAutoplayBlocked = false;
+        this.tryDetachGestureUnlock();
         this.syncMusicDucking();
         this.emitNarrationState();
       });
@@ -77,6 +81,7 @@ class AudioManager {
 
       narr.addEventListener('ended', () => {
         this.pendingNarrationPlay = false;
+        this.narrationAutoplayBlocked = false;
         this.syncMusicDucking();
         this.emitNarrationState();
       });
@@ -101,7 +106,7 @@ class AudioManager {
       currentTime: narr?.currentTime ?? 0,
       duration: Number.isFinite(narr?.duration) ? (narr?.duration ?? 0) : 0,
       hasAudio: Boolean(this.activeNarrationUrl),
-      needsTapToPlay: this.pendingNarrationPlay && this.narrationEnabled && !isPlaying,
+      needsTapToPlay: this.narrationAutoplayBlocked && this.narrationEnabled && !isPlaying,
     };
   }
 
@@ -121,7 +126,9 @@ class AudioManager {
   private syncMusicDucking() {
     if (!this.bgMusic) return;
     const isNarrating = Boolean(
-      this.narration && !this.narration.paused && !this.narration.ended && this.narrationEnabled
+      this.narrationEnabled &&
+      this.narration &&
+      ((!this.narration.paused && !this.narration.ended) || this.pendingNarrationPlay)
     );
     const desired = isNarrating ? DUCKED_MUSIC_VOLUME : BASE_MUSIC_VOLUME;
     if (Math.abs(this.targetMusicVolume - desired) < 0.005) {
@@ -176,38 +183,44 @@ class AudioManager {
     this.gestureHookAttached = false;
   };
 
-  private handleGestureUnlock = () => {
-    let stillBlocked = false;
+  private tryDetachGestureUnlock() {
+    const musicWaiting = Boolean(
+      this.bgMusic && this.shouldPlayMusic && !this.isMusicMuted && this.bgMusic.paused
+    );
+    const narrWaiting = Boolean(
+      this.narrationAutoplayBlocked && this.narrationEnabled && this.activeNarrationUrl
+    );
+    if (!musicWaiting && !narrWaiting) {
+      this.detachGestureUnlock();
+    }
+  }
 
+  private handleGestureUnlock = (event: Event) => {
     if (this.bgMusic && this.shouldPlayMusic && !this.isMusicMuted && this.bgMusic.paused) {
       this.syncMusicDucking();
-      this.bgMusic.play().catch(() => {
-        stillBlocked = true;
-      });
+      this.bgMusic
+        .play()
+        .then(() => {
+          this.tryDetachGestureUnlock();
+        })
+        .catch(() => {
+          this.attachGestureUnlock();
+        });
     }
 
+    const target = event.target instanceof Element ? event.target : null;
+    const isNarrationControl = Boolean(target?.closest('[data-narration-control]'));
+
     if (
+      !isNarrationControl &&
       this.narration &&
-      this.pendingNarrationPlay &&
+      this.narrationAutoplayBlocked &&
+      !this.pendingNarrationPlay &&
       this.narrationEnabled &&
       this.activeNarrationUrl &&
       this.narration.paused
     ) {
-      this.narration.volume = NARRATION_VOLUME;
-      this.narration
-        .play()
-        .then(() => {
-          this.pendingNarrationPlay = false;
-          this.syncMusicDucking();
-          this.emitNarrationState();
-        })
-        .catch(() => {
-          stillBlocked = true;
-        });
-    }
-
-    if (!stillBlocked) {
-      this.detachGestureUnlock();
+      this.startNarrationPlayback();
     }
   };
 
@@ -219,6 +232,36 @@ class AudioManager {
     window.addEventListener('touchstart', this.handleGestureUnlock, { passive: true });
     window.addEventListener('click', this.handleGestureUnlock, { passive: true });
     window.addEventListener('keydown', this.handleGestureUnlock, { passive: true });
+  }
+
+  private startNarrationPlayback() {
+    const narr = this.narration;
+    if (!narr || !this.activeNarrationUrl || !this.narrationEnabled) return;
+
+    this.playRequestId += 1;
+    const reqId = this.playRequestId;
+    this.pendingNarrationPlay = true;
+    this.narrationAutoplayBlocked = false;
+    narr.volume = NARRATION_VOLUME;
+
+    narr
+      .play()
+      .then(() => {
+        if (reqId !== this.playRequestId) return;
+        this.pendingNarrationPlay = false;
+        this.narrationAutoplayBlocked = false;
+        this.tryDetachGestureUnlock();
+        this.syncMusicDucking();
+        this.emitNarrationState();
+      })
+      .catch(() => {
+        if (reqId !== this.playRequestId) return;
+        this.pendingNarrationPlay = false;
+        this.narrationAutoplayBlocked = true;
+        this.attachGestureUnlock();
+        this.syncMusicDucking();
+        this.emitNarrationState();
+      });
   }
 
   public startMusic() {
@@ -233,9 +276,7 @@ class AudioManager {
     this.bgMusic
       .play()
       .then(() => {
-        if (!this.pendingNarrationPlay) {
-          this.detachGestureUnlock();
-        }
+        this.tryDetachGestureUnlock();
       })
       .catch(() => {
         this.attachGestureUnlock();
@@ -248,9 +289,7 @@ class AudioManager {
       this.bgMusic
         .play()
         .then(() => {
-          if (!this.pendingNarrationPlay) {
-            this.detachGestureUnlock();
-          }
+          this.tryDetachGestureUnlock();
         })
         .catch(() => {
           this.attachGestureUnlock();
@@ -259,21 +298,13 @@ class AudioManager {
 
     if (
       this.narration &&
-      this.pendingNarrationPlay &&
+      this.narrationAutoplayBlocked &&
+      !this.pendingNarrationPlay &&
       this.narrationEnabled &&
       this.activeNarrationUrl &&
       this.narration.paused
     ) {
-      this.narration
-        .play()
-        .then(() => {
-          this.pendingNarrationPlay = false;
-          this.syncMusicDucking();
-          this.emitNarrationState();
-        })
-        .catch(() => {
-          this.attachGestureUnlock();
-        });
+      this.startNarrationPlayback();
     }
   }
 
@@ -295,8 +326,9 @@ class AudioManager {
 
   /**
    * Synchronizes the active landmark narration recording.
-   * - Pauses and resets when switching to a new landmark URL.
-   * - Pauses immediately and restores normal music volume when `enabled` is false (e.g. English mode).
+   * - Pauses and restarts from 0:00 when switching to a new landmark or language URL.
+   * - Pauses immediately and restores normal music volume when `enabled` is false or no URL exists.
+   * - Keeps the same track undisturbed when already synced (playing, in-flight, paused, or ended).
    */
   public syncLandmarkNarration(url: string | undefined, enabled: boolean) {
     const narr = this.narration;
@@ -309,7 +341,9 @@ class AudioManager {
     if (!narr) return;
 
     if (!enabled || !url) {
+      this.playRequestId += 1;
       this.pendingNarrationPlay = false;
+      this.narrationAutoplayBlocked = false;
       if (!narr.paused) {
         narr.pause();
       }
@@ -318,6 +352,7 @@ class AudioManager {
         narr.currentTime = 0;
         narr.load();
       }
+      this.tryDetachGestureUnlock();
       this.syncMusicDucking();
       this.emitNarrationState();
       return;
@@ -325,41 +360,35 @@ class AudioManager {
 
     const isNewTrack = prevUrl !== url;
     if (isNewTrack) {
+      this.playRequestId += 1;
+      this.pendingNarrationPlay = true;
+      this.narrationAutoplayBlocked = false;
       narr.pause();
       narr.src = url;
       narr.currentTime = 0;
       narr.load();
-    } else if (prevEnabled && !narr.paused) {
-      // Same track already actively playing; do not restart
-      return;
-    } else if (prevEnabled && narr.ended) {
-      // Same track already finished; wait for explicit replay or stop switch
+      this.emitNarrationState();
+      this.startNarrationPlayback();
       return;
     }
 
-    this.pendingNarrationPlay = true;
-    narr.volume = NARRATION_VOLUME;
-    narr
-      .play()
-      .then(() => {
-        this.pendingNarrationPlay = false;
-        this.syncMusicDucking();
-        this.emitNarrationState();
-      })
-      .catch(() => {
-        this.attachGestureUnlock();
-        this.syncMusicDucking();
-        this.emitNarrationState();
-      });
+    if (prevEnabled) {
+      return;
+    }
+
+    this.startNarrationPlayback();
   }
 
   public toggleNarration() {
     const narr = this.narration;
     if (!narr || !this.activeNarrationUrl || !this.narrationEnabled) return;
 
-    if (!narr.paused && !narr.ended) {
+    if ((!narr.paused && !narr.ended) || this.pendingNarrationPlay) {
+      this.playRequestId += 1;
       this.pendingNarrationPlay = false;
+      this.narrationAutoplayBlocked = false;
       narr.pause();
+      this.tryDetachGestureUnlock();
       this.syncMusicDucking();
       this.emitNarrationState();
       return;
@@ -369,38 +398,20 @@ class AudioManager {
       narr.currentTime = 0;
     }
 
-    this.pendingNarrationPlay = true;
-    narr
-      .play()
-      .then(() => {
-        this.pendingNarrationPlay = false;
-        this.syncMusicDucking();
-        this.emitNarrationState();
-      })
-      .catch(() => {
-        this.attachGestureUnlock();
-        this.emitNarrationState();
-      });
+    this.startNarrationPlayback();
   }
 
   public replayNarration() {
     const narr = this.narration;
     if (!narr || !this.activeNarrationUrl || !this.narrationEnabled) return;
 
+    this.playRequestId += 1;
+    this.pendingNarrationPlay = true;
+    this.narrationAutoplayBlocked = false;
     narr.pause();
     narr.currentTime = 0;
-    this.pendingNarrationPlay = true;
-    narr
-      .play()
-      .then(() => {
-        this.pendingNarrationPlay = false;
-        this.syncMusicDucking();
-        this.emitNarrationState();
-      })
-      .catch(() => {
-        this.attachGestureUnlock();
-        this.emitNarrationState();
-      });
+    this.emitNarrationState();
+    this.startNarrationPlayback();
   }
 }
 
