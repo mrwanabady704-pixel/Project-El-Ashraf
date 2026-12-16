@@ -16,6 +16,14 @@ export interface LocationItem {
   titleAr: string;
   subtitleEn: string;
   subtitleAr: string;
+  eraEn?: string;
+  eraAr?: string;
+  patronEn?: string;
+  patronAr?: string;
+  architectureEn?: string;
+  architectureAr?: string;
+  sourceNoteEn?: string;
+  sourceNoteAr?: string;
   descriptionEn: string;
   descriptionAr: string;
   imageUrl: string;

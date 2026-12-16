@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LocationItem, QuizQuestion, Language } from '../types';
+import { ASSETS } from '../data/assetManifest';
 import { X, Plus, Trash2, Save, Edit3, Image, Volume2, HelpCircle } from 'lucide-react';
 
 interface CmsEditorModalProps {
@@ -67,7 +68,7 @@ export const CmsEditorModal: React.FC<CmsEditorModalProps> = ({
       subtitleAr: 'العنوان الفرعي بالعربية',
       descriptionEn: 'Description in English...',
       descriptionAr: 'الوصف بالعربية...',
-      imageUrl: '/public/assets/aistudio/IMG-20261101-WA0019_b9ea31c7.jpg',
+      imageUrl: ASSETS.images.loc1,
       coordinates: { x: 50, y: 50 },
       quizzes: []
     };
@@ -221,6 +222,72 @@ export const CmsEditorModal: React.FC<CmsEditorModalProps> = ({
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">Era & Date (English)</label>
+                        <input
+                          type="text"
+                          value={current.eraEn || ''}
+                          onChange={(e) => handleFieldChange('eraEn', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">العصر والتاريخ (بالعربية)</label>
+                        <input
+                          type="text"
+                          value={current.eraAr || ''}
+                          onChange={(e) => handleFieldChange('eraAr', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 text-right"
+                          dir="rtl"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">Patron / Builder (English)</label>
+                        <input
+                          type="text"
+                          value={current.patronEn || ''}
+                          onChange={(e) => handleFieldChange('patronEn', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">المنشئ والتأسيس (بالعربية)</label>
+                        <input
+                          type="text"
+                          value={current.patronAr || ''}
+                          onChange={(e) => handleFieldChange('patronAr', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 text-right"
+                          dir="rtl"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">Architecture (English)</label>
+                        <input
+                          type="text"
+                          value={current.architectureEn || ''}
+                          onChange={(e) => handleFieldChange('architectureEn', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-white/70 mb-1">السمات المعمارية (بالعربية)</label>
+                        <input
+                          type="text"
+                          value={current.architectureAr || ''}
+                          onChange={(e) => handleFieldChange('architectureAr', e.target.value)}
+                          className="w-full bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500 text-right"
+                          dir="rtl"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
                         <label className="block text-xs font-semibold text-white/70 mb-1">Description (English)</label>
                         <textarea
                           rows={4}
@@ -251,7 +318,7 @@ export const CmsEditorModal: React.FC<CmsEditorModalProps> = ({
                           className="flex-1 bg-black/40 border border-white/20 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                         />
                         <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/20 flex-shrink-0 bg-black">
-                          <img src={current.imageUrl} alt="preview" className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).src='/public/assets/aistudio/IMG-20261101-WA0019_b9ea31c7.jpg'}} />
+                          <img src={current.imageUrl} alt="preview" className="w-full h-full object-cover" onError={(e)=>{(e.target as HTMLImageElement).src=ASSETS.images.loc1}} />
                         </div>
                       </div>
                     </div>

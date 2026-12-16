@@ -1,27 +1,19 @@
 import React, { useState } from 'react';
 import { Language, LocationItem } from '../../types';
-import { initialLocations } from '../../data/initialData';
+import { loadStoredLocations, saveStoredLocations } from '../../data/initialData';
 import { CmsEditorModal } from '../../components/CmsEditorModal';
 import { Settings, Compass, Award, Plus, Trash2, Save, Download, Upload, CheckCircle } from 'lucide-react';
 
 export function CmsApp() {
   const [lang, setLang] = useState<Language>('ar');
-  const [locations, setLocations] = useState<LocationItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('el_ashraf_locations');
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return initialLocations;
-  });
+  const [locations, setLocations] = useState<LocationItem[]>(() => loadStoredLocations());
   const [savedSuccess, setSavedSuccess] = useState(false);
 
   const handleSave = (updated: LocationItem[]) => {
     setLocations(updated);
-    try {
-      localStorage.setItem('el_ashraf_locations', JSON.stringify(updated));
-      setSavedSuccess(true);
-      setTimeout(() => setSavedSuccess(false), 3000);
-    } catch {}
+    saveStoredLocations(updated);
+    setSavedSuccess(true);
+    setTimeout(() => setSavedSuccess(false), 3000);
   };
 
   const exportData = () => {

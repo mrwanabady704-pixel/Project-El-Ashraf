@@ -1,18 +1,12 @@
 import React, { useState } from 'react';
 import { Language, LocationItem } from '../../types';
-import { initialLocations } from '../../data/initialData';
+import { loadStoredLocations } from '../../data/initialData';
 import { Award, CheckCircle, XCircle, ShieldAlert, RotateCcw, Compass, Settings, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export function QuizApp() {
   const [lang, setLang] = useState<Language>('ar');
-  const [locations] = useState<LocationItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('el_ashraf_locations');
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return initialLocations;
-  });
+  const [locations] = useState<LocationItem[]>(() => loadStoredLocations());
 
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});

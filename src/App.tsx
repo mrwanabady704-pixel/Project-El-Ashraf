@@ -5,28 +5,18 @@
 
 import React, { useState } from 'react';
 import { Language, LocationItem } from './types';
-import { initialLocations } from './data/initialData';
+import { loadStoredLocations, saveStoredLocations } from './data/initialData';
 import { TourApp } from './components/TourApp';
 import { CmsEditorModal } from './components/CmsEditorModal';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('ar'); // Default Arabic as requested for El Ashraf Street
-  const [locations, setLocations] = useState<LocationItem[]>(() => {
-    try {
-      const saved = localStorage.getItem('el_ashraf_locations');
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch {}
-    return initialLocations;
-  });
+  const [locations, setLocations] = useState<LocationItem[]>(() => loadStoredLocations());
   const [showCms, setShowCms] = useState(false);
 
   const handleSaveCms = (updated: LocationItem[]) => {
     setLocations(updated);
-    try {
-      localStorage.setItem('el_ashraf_locations', JSON.stringify(updated));
-    } catch {}
+    saveStoredLocations(updated);
   };
 
   const toggleLanguage = () => {
