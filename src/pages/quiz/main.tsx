@@ -1,5 +1,5 @@
-import {createRoot} from 'react-dom/client';
-import { QuizApp } from './QuizApp';
+import { createRoot } from 'react-dom/client';
+import App from '../../App';
 import '../../index.css';
 
-createRoot(document.getElementById('root')!).render(<QuizApp />);
+createRoot(document.getElementById('root')!).render(<App initialView="quiz" />);

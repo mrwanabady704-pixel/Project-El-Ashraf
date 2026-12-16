@@ -1,6 +1,6 @@
 {
   "name": "El Ashraf Street & Coffee Roastery Tour",
-  "description": "Immersive mobile tour guide app of El Ashraf Street (El Sayeda Nafisah) featuring Marwan, live map, 10 historical locations, bilingual voice guidance, quizzes, and media editor.",
+  "description": "Read-only smartphone tour guide app of El Ashraf Street (El Sayeda Nafisah) featuring Marwan, live map, 10 verified historical locations, background music, and quizzes.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -35,7 +35,6 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           quiz: path.resolve(__dirname, 'quiz.html'),
-          cms: path.resolve(__dirname, 'cms.html'),
         },
       },
     },

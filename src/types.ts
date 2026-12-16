@@ -24,13 +24,9 @@ export interface LocationItem {
   architectureAr?: string;
   sourceNoteEn?: string;
   sourceNoteAr?: string;
-  voiceScriptEn?: string;
-  voiceScriptAr?: string;
   descriptionEn: string;
   descriptionAr: string;
   imageUrl: string;
-  audioUrl?: string;
-  videoUrl?: string;
   coordinates: { x: number; y: number }; // percentage on map
   quizzes: QuizQuestion[];
 }

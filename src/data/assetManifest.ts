@@ -2,8 +2,7 @@
 
 export const ASSETS = {
   audio: {
-    bgMusic: '/assets/aistudio/Spider-Man_3__The__Game_Soundtrack_-_The_City_5_MP3_320K__38969fa4.mp3',
-    whooshSfx: '/assets/aistudio/Whoosh_Sound_Effect_HD___Fast_Transition_Sound___No_Copyright___MP3_320K__953fc50d.mp3'
+    bgMusic: '/assets/aistudio/Spider-Man_3__The__Game_Soundtrack_-_The_City_5_MP3_320K__38969fa4.mp3'
   },
   images: {
     marwanAvatar: '/assets/aistudio/8_sin_t_tulo_20260818074431_fc01e848.png',
