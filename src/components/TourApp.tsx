@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { LocationItem, Language } from '../types';
 import { audioManager } from '../utils/audio';
+import { ASSETS } from '../data/assetManifest';
 import { 
-  MapPin, Volume2, VolumeX, Music, Play, Pause, ChevronLeft, ChevronRight, 
-  HelpCircle, CheckCircle, XCircle, RotateCcw, Award, Sparkles, User, Settings, ShieldAlert, Compass
+  MapPin, ChevronLeft, ChevronRight, 
+  CheckCircle, XCircle, Award, Settings, ShieldAlert, Compass
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import confetti from 'canvas-confetti';
@@ -22,11 +23,9 @@ export const TourApp: React.FC<TourAppProps> = ({
   onToggleLang
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isMusicActive, setIsMusicActive] = useState(false);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [showExplanation, setShowExplanation] = useState<Record<string, boolean>>({});
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const currentLocation = locations[currentIndex] || locations[0];
 
@@ -45,31 +44,10 @@ export const TourApp: React.FC<TourAppProps> = ({
   const triggerTransition = (newIdx: number) => {
     audioManager.playWhoosh();
     setIsTransitioning(true);
-    audioManager.stopSpeech();
-    setIsSpeaking(false);
     setTimeout(() => {
       setCurrentIndex(newIdx);
       setIsTransitioning(false);
     }, 450);
-  };
-
-  const toggleMusicPlayback = () => {
-    const playing = audioManager.toggleMusic();
-    setIsMusicActive(playing);
-  };
-
-  const speakCurrent = () => {
-    const textToSpeak = lang === 'ar' 
-      ? `${currentLocation.titleAr}. ${currentLocation.descriptionAr}`
-      : `${currentLocation.titleEn}. ${currentLocation.descriptionEn}`;
-    
-    if (isSpeaking) {
-      audioManager.stopSpeech();
-      setIsSpeaking(false);
-    } else {
-      audioManager.speak(textToSpeak, lang);
-      setIsSpeaking(true);
-    }
   };
 
   const handleAnswerSelect = (quizId: string, optionIdx: number, correctIdx: number) => {
@@ -117,19 +95,8 @@ export const TourApp: React.FC<TourAppProps> = ({
           </div>
         </div>
 
-        {/* Audio, Language & CMS Controls */}
+        {/* Language & CMS Controls */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={toggleMusicPlayback}
-            className={`p-2 rounded-xl border transition flex items-center gap-1.5 text-xs ${
-              isMusicActive ? 'bg-emerald-600/30 border-emerald-500/50 text-emerald-300' : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
-            }`}
-            title="Toggle City 5 Music"
-          >
-            <Music className="w-4 h-4" />
-            <span className="hidden sm:inline">{isMusicActive ? 'Playing Music' : 'Music'}</span>
-          </button>
-
           <button
             onClick={onToggleLang}
             className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition"
@@ -203,7 +170,7 @@ export const TourApp: React.FC<TourAppProps> = ({
                   src={currentLocation.imageUrl} 
                   alt={currentLocation.titleEn}
                   className="w-full h-full object-cover"
-                  onError={(e)=>{(e.target as HTMLImageElement).src='/public/assets/aistudio/IMG-20261101-WA0019_b9ea31c7.jpg'}}
+                  onError={(e)=>{(e.target as HTMLImageElement).src=ASSETS.images.loc1}}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
                 
@@ -211,7 +178,7 @@ export const TourApp: React.FC<TourAppProps> = ({
                 <div className="absolute top-4 left-4 bg-slate-900/80 backdrop-blur-md border border-white/25 rounded-2xl p-3 flex items-center gap-3 shadow-xl">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5">
                     <img 
-                      src="/public/assets/aistudio/8_sin_t_tulo_20260818074431_fc01e848.png" 
+                      src={ASSETS.images.marwanAvatar} 
                       alt="Marwan Guide" 
                       className="w-full h-full object-cover rounded-[10px]"
                     />
@@ -225,17 +192,6 @@ export const TourApp: React.FC<TourAppProps> = ({
                     </p>
                   </div>
                 </div>
-
-                {/* Voice Narration Button */}
-                <button
-                  onClick={speakCurrent}
-                  className={`absolute top-4 right-4 backdrop-blur-md border rounded-2xl px-4 py-2.5 flex items-center gap-2 text-xs font-bold shadow-xl transition ${
-                    isSpeaking ? 'bg-red-600/80 border-red-400 text-white animate-pulse' : 'bg-emerald-600/80 hover:bg-emerald-500 border-emerald-400 text-white'
-                  }`}
-                >
-                  <Volume2 className="w-4 h-4" />
-                  <span>{isSpeaking ? (lang === 'ar' ? 'إيقاف الصوت' : 'Stop Voice') : (lang === 'ar' ? 'استمع بالشرح الصوتي' : 'Bilingual Voice Guide')}</span>
-                </button>
               </div>
 
               {/* Content body */}

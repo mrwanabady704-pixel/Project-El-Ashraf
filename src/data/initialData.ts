@@ -1,4 +1,5 @@
 import { LocationItem } from '../types';
+import { ASSETS } from './assetManifest';
 
 export const initialLocations: LocationItem[] = [
   {
@@ -10,7 +11,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'نقطة بداية جولة شارع الأشراف',
     descriptionEn: 'Al-Sayyida Nafisa bint Al-Hasan is a revered female scholar and descendant of Prophet Muhammad (PBUH). Her majestic shrine sits at the southern gateway of Cairo, marking the beginning of the legendary Avenue of the Descendants (Al-Ashraf Street).',
     descriptionAr: 'السيدة نفيسة بنت الحسن هي عالمة جليلة وسليلة بيت النبوة. يقع مسجدها الضخم في المدخل الجنوبي للقاهرة، ليشكل نقطة الانطلاق في طريق الأطهار (شارع الأشراف).',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0019_b9ea31c7.jpg',
+    imageUrl: ASSETS.images.loc1,
     coordinates: { x: 50, y: 10 },
     quizzes: [
       {
@@ -54,7 +55,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'تحفة معمارية مملوكية',
     descriptionEn: 'Built by Sultan Al-Ashraf Khalil son of Qalawun, this exquisite 13th-century funerary dome showcases remarkable stone carving, hexagonal windows, and Mamluk geometric genius.',
     descriptionAr: 'بناها السلطان الأشرف خليل بن قلاوون، وتعتبر هذه القبة الجنائزية الفريدة من القرن الثالث عشر تحفة في فنون العمارة والحجر والنقوش المملوكية.',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0025_27895149.jpg',
+    imageUrl: ASSETS.images.loc2,
     coordinates: { x: 30, y: 20 },
     quizzes: [
       {
@@ -98,7 +99,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'ضريح سلجوقي مملوكي ملكي',
     descriptionEn: 'Fatima Khatun was the wife of Sultan Al-Mansur Qalawun. Her mausoleum exhibits majestic double-domed architecture and serene courtyard staircases.',
     descriptionAr: 'فاطمة خاتون هي زوجة السلطان المنصور قلاوون. يضم ضريحها عمارة مزدوجة القباب وسلالم فناء ساحرة.',
-    imageUrl: '/public/assets/aistudio/IMG-20261020-WA0027_e8883556.jpg',
+    imageUrl: ASSETS.images.loc3,
     coordinates: { x: 70, y: 30 },
     quizzes: [
       {
@@ -142,7 +143,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'مفسر الأحلام الشهير',
     descriptionEn: 'Muhammad ibn Sirin was a pious Muslim ascetic and renowned master of dream interpretation in Islamic tradition. His shrine on El Ashraf Street is a place of serene contemplation.',
     descriptionAr: 'محمد بن سيرين هو العالم الزاهد وإمام تفسير الأحلام في التراث الإسلامي. ضريحه في شارع الأشراف واحة للسكينة والتأمل.',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0028_4643a064.jpg',
+    imageUrl: ASSETS.images.loc4,
     coordinates: { x: 40, y: 40 },
     quizzes: [
       {
@@ -186,7 +187,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'واحة السلام والتقديس',
     descriptionEn: 'Named after Sayyida Ruqayya, daughter of Ali ibn Abi Talib, this shrine features an imposing fluted brick dome and intricate woodwork.',
     descriptionAr: 'سُمي نسبة للسيدة رقية بنت علي بن أبي طالب رضي الله عنهما. يتميز بقبة ضخمة من الآجر المحزز وأعمال خشبية بديعة.',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0016_73275067.jpg',
+    imageUrl: ASSETS.images.loc5,
     coordinates: { x: 60, y: 50 },
     quizzes: [
       {
@@ -230,7 +231,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'القببتان التوأمان لآل البيت',
     descriptionEn: 'These twin brick domes shelter the shrines of Atika bint Zayd and Muhammad al-Ja\'fari, grandson of Imam Ja\'far al-Sadiq. They represent some of the oldest surviving shrines on the street.',
     descriptionAr: 'تضم هاتان القببتان ضريحي عاتكة بنت زيد ومحمد الجعفري حفيد الإمام جعفر الصادق. وتعد من أقدم الأضرحة الصامدة في الشارع.',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0017_2f5e1c2e.jpg',
+    imageUrl: ASSETS.images.loc6,
     coordinates: { x: 35, y: 60 },
     quizzes: [
       {
@@ -274,7 +275,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'ضريح السلطانة الفريدة',
     descriptionEn: 'Shajarat al-Durr was the first female Muslim ruler of Egypt during the Mamluk transition. Her exquisite domed mausoleum features the famous wooden mihrab decorated with glass mosaics.',
     descriptionAr: 'شجرة الدر هي أول حاكمة مسلمة لمصر في عصر الانتقال للمماليك. يتميز ضريحها بمحراب خشبي فريد مرصع بفسيفساء الزجاج.',
-    imageUrl: '/public/assets/aistudio/IMG-20261101-WA0018_3f872cb0.jpg',
+    imageUrl: ASSETS.images.loc7,
     coordinates: { x: 65, y: 70 },
     quizzes: [
       {
@@ -318,7 +319,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'كريمة الإمام الحسين عليه السلام',
     descriptionEn: 'Sayyida Sakina, daughter of Imam Al-Hussein and great-granddaughter of the Prophet, is celebrated for her wisdom, eloquence, and nobility. Her mosque is adorned with festive lights and banners.',
     descriptionAr: 'السيدة سكينة بنت الإمام الحسين وحفيدة النبي، عُرفت بالحكمة والفصاحة والشرف. يتزين مسجدها بالأنوار والرايات الاحتفالية.',
-    imageUrl: '/public/assets/aistudio/IMG-20261020-WA0087_7b35a055.jpg',
+    imageUrl: ASSETS.images.loc8,
     coordinates: { x: 45, y: 80 },
     quizzes: [
       {
@@ -362,7 +363,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'شقيق الإمام حسن الأنور',
     descriptionEn: 'Muhammad al-Anwar is a revered descendant of the Prophet\'s household. The mosque features traditional inscription boards and historic green-and-white facades.',
     descriptionAr: 'محمد الأنور هو أحد الأجلاء من سلالة آل البيت الطاهرين. يتميز المسجد بلوحات إرشادية تاريخية وواجهات خضراء وبيضاء.',
-    imageUrl: '/public/assets/aistudio/IMG-20261031-WA0035_1fc42324.jpg',
+    imageUrl: ASSETS.images.loc9,
     coordinates: { x: 55, y: 90 },
     quizzes: [
       {
@@ -406,7 +407,7 @@ export const initialLocations: LocationItem[] = [
     subtitleAr: 'محطة الختام الكبرى لشارع الأشراف',
     descriptionEn: 'Commissioned by Boshlam Qadin (mother of Khedive Abbas Helmy I), this magnificent Ottoman-era sabil (public water dispensary) features exquisite marble carvings, ornate bronze grills, and rich Islamic motifs, marking the glorious end point of our tour.',
     descriptionAr: 'أمرت بنشائه بوشلام قادين (والدة الخديوي عباس حلمي الأول). يتميز هذا السبيل العثماني الفخم بنقوش رخامية بديعة وشرفات نحاسية مزخرفة، ليشكل محطة الختام المجيدة لجولتنا.',
-    imageUrl: '/public/assets/aistudio/IMG-20261031-WA0049_9b2557d3.jpg',
+    imageUrl: ASSETS.images.loc10,
     coordinates: { x: 50, y: 98 },
     quizzes: [
       {
