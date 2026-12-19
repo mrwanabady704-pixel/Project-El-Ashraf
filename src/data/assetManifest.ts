@@ -9,7 +9,7 @@ export const ASSETS = {
       loc3: '/assets/aistudio/Wed-Dec-16-2026-15_49_50-5-1402c781_ca860731.mp3', // 3. قبة فاطمة خاتون
       loc4: '/assets/aistudio/Wed-Dec-16-2026-15_50_51-6-b9bdb2da_9bf969df.mp3', // 4. مقام محمد بن سيرين
       loc5: '/assets/aistudio/Wed-Dec-16-2026-15_52_11-7-7405fa5a_9e423afe.mp3', // 5. مسجد السيدة رقية
-      loc6: '/assets/aistudio/Wed-Dec-16-2026-15_52_59-8-77b080d2_f466d28b.mp3', // 6. قبتي الجعفري وعاتكة
+      loc6: '/assets/aistudio/Sat-Dec-19-2026-06_17_28-1-d6bcc5f2_b7dc006b.mp3', // 6. قبتي الجعفري وعاتكة
       loc7: '/assets/aistudio/Wed-Dec-16-2026-15_53_40-9-69f9f87a_39727133.mp3', // 7. قبة شجرة الدر
       loc8: '/assets/aistudio/Wed-Dec-16-2026-15_54_23-10-07086e4b_e2c18d87.mp3', // 8. مسجد السيدة سكينة
       loc9: '/assets/aistudio/Wed-Dec-16-2026-15_55_48-4-b4ab6f40_91e09ae5.mp3', // 9. مسجد سيدي محمد الأنور
